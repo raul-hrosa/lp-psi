@@ -1,34 +1,17 @@
 import { NextResponse } from 'next/server'
+import { appendLead } from '@/lib/sheets'
 
 export async function POST(request: Request) {
   const payload = await request.json()
-  const webhookUrl = process.env.DIAGNOSTICO_WEBHOOK_URL
 
-  if (!webhookUrl) {
+  try {
+    await appendLead(payload)
+    return NextResponse.json({ ok: true })
+  } catch (error) {
+    console.error('[api/diagnostico] erro ao salvar no Sheets:', error)
     return NextResponse.json(
-      {
-        ok: false,
-        error: 'DIAGNOSTICO_WEBHOOK_URL nao configurada.',
-      },
-      { status: 500 },
-    )
-  }
-
-  const resposta = await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-
-  if (!resposta.ok) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: 'Nao foi possivel salvar o diagnostico externamente.',
-      },
+      { ok: false, error: 'Não foi possível salvar o diagnóstico.' },
       { status: 502 },
     )
   }
-
-  return NextResponse.json({ ok: true })
 }
