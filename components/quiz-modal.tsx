@@ -682,20 +682,19 @@ function PesquisaView({
           Tudo pronto! Obrigado.
         </h2>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Obrigado! Estamos analisando as respostas dos primeiros participantes
-          e entraremos em contato em breve para compartilhar novidades e os
-          proximos testes.
+          Seu diagnóstico foi salvo com sucesso. Estamos conversando com psicólogos
+          em início de carreira para construir a melhor solução possível.
         </p>
 
-        <div className="mt-8 w-full rounded-2xl border border-border bg-secondary/60 p-5 text-left">
-          <h3 className="text-base font-semibold text-foreground">
-            Quer ajudar a construir a plataforma?
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Uma conversa rapida ajuda a entender melhor sua rotina e priorizar
-            as proximas funcionalidades.
-          </p>
-          {agendamentoUrl ? (
+        {agendamentoUrl && (
+          <div className="mt-8 w-full rounded-2xl border border-border bg-secondary/60 p-5 text-left">
+            <h3 className="text-base font-semibold text-foreground">
+              Gostaria de compartilhar sua experiência?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Uma conversa rápida de 15 minutos ajuda a construir a melhor solução
+              para psicólogos em início de carreira.
+            </p>
             <a
               href={agendamentoUrl}
               target="_blank"
@@ -704,15 +703,10 @@ function PesquisaView({
               onClick={() => track('Agendamento Clicado')}
             >
               <Calendar className="size-4" />
-              Agendar conversa de 15 minutos
+              Agendar conversa
             </a>
-          ) : (
-            <Button size="lg" className="mt-4" disabled>
-              <Calendar className="size-4" />
-              Agendar conversa de 15 minutos
-            </Button>
-          )}
-        </div>
+          </div>
+        )}
 
         <Button size="lg" variant="secondary" className="mt-6" onClick={onFinalizar}>
           Concluir
