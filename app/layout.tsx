@@ -9,27 +9,41 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+const siteTitle = 'Diagnóstico do Consultório | Para psicólogos em início de carreira'
+const siteDescription =
+  'Receba gratuitamente um diagnóstico do seu consultório e descubra os principais obstáculos para atingir sua meta financeira na psicologia.'
+
 export const metadata: Metadata = {
-  title: 'Diagnóstico do Consultório | Para psicólogos em início de carreira',
-  description:
-    'Receba gratuitamente um diagnóstico do seu consultório e descubra os principais obstáculos para atingir sua meta financeira na psicologia.',
-  generator: 'v0.app',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://consultoriopleno.com.br'),
+  title: siteTitle,
+  description: siteDescription,
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: '/apple-icon.png',
+  },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: 'website',
+    locale: 'pt_BR',
+    images: [
+      {
+        url: '/psicologa-consultorio.png',
+        width: 1200,
+        height: 630,
+        alt: 'Diagnóstico gratuito do consultório para psicólogos em início de carreira',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/psicologa-consultorio.png'],
   },
 }
 
