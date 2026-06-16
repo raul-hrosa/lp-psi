@@ -20,13 +20,13 @@ const passos = [
     icone: LineChart,
     titulo: 'Receba seu diagnóstico',
     texto:
-      'Veja a nota do seu consultório e onde está o principal gargalo.',
+      'Entenda o estágio atual do seu consultório e identifique o principal gargalo para atingir sua meta financeira.',
   },
   {
     icone: Sparkles,
     titulo: 'Saiba o que fazer',
     texto:
-      'Descubra quantos pacientes faltam para você atingir sua meta financeira.',
+      'Descubra quantos pacientes você precisa conquistar e quais ações priorizar nos próximos meses.',
   },
 ]
 

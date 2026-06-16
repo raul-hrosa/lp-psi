@@ -64,7 +64,7 @@ export function Hero({ onAbrirQuiz }: { onAbrirQuiz: () => void }) {
           </div>
           <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-border bg-card p-4 shadow-lg sm:block">
             <p className="text-xs font-medium text-muted-foreground">
-              Nota do consultório
+              Maturidade do consultório
             </p>
             <div className="mt-1 flex items-end gap-1">
               <span className="text-3xl font-bold text-primary">58</span>
