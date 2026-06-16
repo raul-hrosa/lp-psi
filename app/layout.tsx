@@ -9,12 +9,12 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
-const siteTitle = 'Diagnóstico do Consultório | Para psicólogos em início de carreira'
+const siteTitle = 'Descubra quanto falta para você viver da psicologia | Visão Psi'
 const siteDescription =
   'Receba gratuitamente um diagnóstico do seu consultório e descubra os principais obstáculos para atingir sua meta financeira na psicologia.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://consultoriopleno.com.br'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visaopsi.com.br'),
   title: siteTitle,
   description: siteDescription,
   icons: {
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     description: siteDescription,
     type: 'website',
     locale: 'pt_BR',
+    siteName: 'Visão Psi',
     images: [
       {
         url: '/psicologa-consultorio.png',

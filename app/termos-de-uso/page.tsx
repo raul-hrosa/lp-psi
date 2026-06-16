@@ -9,19 +9,19 @@ export default function TermosDeUsoPage() {
           Termos de Uso
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          O diagnostico oferecido pela ConsultorioPleno tem carater informativo
-          e de validacao de produto. Os resultados sao estimativas baseadas nas
-          respostas fornecidas e nao substituem orientacao financeira,
-          contabil, juridica ou profissional individualizada.
+          O diagnóstico oferecido pela Visão Psi tem caráter informativo
+          e de validação de produto. Os resultados são estimativas baseadas nas
+          respostas fornecidas e não substituem orientação financeira,
+          contábil, jurídica ou profissional individualizada.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          Ao utilizar o diagnostico, voce declara que as informacoes enviadas
-          sao verdadeiras dentro do seu melhor conhecimento e concorda que elas
-          sejam usadas para analise, melhoria da comunicacao e desenvolvimento
+          Ao utilizar o diagnóstico, você declara que as informações enviadas
+          são verdadeiras dentro do seu melhor conhecimento e concorda que elas
+          sejam usadas para análise, melhoria da comunicação e desenvolvimento
           da plataforma.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          A ConsultorioPleno pode alterar este conteudo conforme o produto
+          A Visão Psi pode alterar este conteúdo conforme o produto
           evoluir e novas funcionalidades forem testadas.
         </p>
       </div>

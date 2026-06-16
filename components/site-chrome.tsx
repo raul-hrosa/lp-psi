@@ -12,7 +12,7 @@ export function SiteHeader({ onAbrirQuiz }: { onAbrirQuiz: () => void }) {
             <Brain className="size-5" />
           </span>
           <span className="text-base font-semibold tracking-tight text-foreground">
-            ConsultorioPleno
+            Visão Psi
           </span>
         </div>
         <Button onClick={onAbrirQuiz} className="hidden sm:inline-flex">
@@ -57,7 +57,7 @@ export function SiteFooter() {
             <Brain className="size-4" />
           </span>
           <span className="text-sm font-medium text-foreground">
-            ConsultorioPleno
+            Visão Psi
           </span>
         </div>
         <div className="flex flex-col items-center gap-2 sm:items-end">
@@ -70,7 +70,7 @@ export function SiteFooter() {
             </a>
           </div>
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} ConsultorioPleno. Diagnóstico em fase
+            &copy; {new Date().getFullYear()} Visão Psi. Diagnóstico em fase
             de validação.
           </p>
         </div>
