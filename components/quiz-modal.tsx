@@ -36,7 +36,7 @@ import { maskMoeda, maskTelefone } from '@/lib/masks'
 import { capturarOrigemTrafego } from '@/lib/trafego'
 import { cn } from '@/lib/utils'
 
-type Etapa = 'questionario' | 'processando' | 'diagnostico' | 'lead' | 'final'
+type Etapa = 'questionario' | 'processando' | 'diagnostico' | 'lead' | 'participacao' | 'final'
 type Pesquisa = { funcionalidade: string[]; preco: string; problema: string }
 
 const passosProcessamento = [
@@ -61,6 +61,7 @@ export function QuizModal({
   const [passoProc, setPassoProc] = useState(0)
   const [lead, setLead] = useState({ nome: '', email: '', whatsapp: '' })
   const [consentimento, setConsentimento] = useState(false)
+  const [querParticipar, setQueryParticipar] = useState('')
   const [pesquisa, setPesquisa] = useState<Pesquisa>({
     funcionalidade: [],
     preco: '',
@@ -88,6 +89,7 @@ export function QuizModal({
     setPassoProc(0)
     setLead({ nome: '', email: '', whatsapp: '' })
     setConsentimento(false)
+    setQueryParticipar('')
     setPesquisa({ funcionalidade: [], preco: '', problema: '' })
   }
 
@@ -425,12 +427,50 @@ export function QuizModal({
               disabled={!leadValido}
               onClick={() => {
                 track('Lead Capturado')
-                setEtapa('final')
+                setEtapa('participacao')
               }}
             >
               Continuar
               <ArrowRight className="size-4" />
             </Button>
+          </div>
+        )}
+
+        {etapa === 'participacao' && (
+          <div className="flex flex-col items-center px-6 py-12 text-center">
+            <div className="mb-5 flex size-14 items-center justify-center rounded-full bg-accent text-primary">
+              <Sparkles className="size-7" />
+            </div>
+            <h2 className="text-xl font-semibold text-foreground">
+              Gostaria de ajudar a construir esta plataforma?
+            </h2>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Uma conversa rápida de 15 minutos ajuda a entender melhor os desafios
+              de psicólogos em início de carreira.
+            </p>
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-3">
+              <Button
+                size="lg"
+                onClick={() => {
+                  track('Participacao Respondida', { querParticipar: 'Sim' })
+                  setQueryParticipar('Sim')
+                  setEtapa('final')
+                }}
+              >
+                Quero participar
+                <ArrowRight className="size-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  track('Participacao Respondida', { querParticipar: 'Não' })
+                  setQueryParticipar('Não')
+                  setEtapa('final')
+                }}
+              >
+                Agora não
+              </Button>
+            </div>
           </div>
         )}
 
@@ -440,6 +480,7 @@ export function QuizModal({
             lead={lead}
             pesquisa={pesquisa}
             respostas={respostas}
+            querParticipar={querParticipar}
             setPesquisa={setPesquisa}
             onFinalizar={() => fechar(false)}
           />
@@ -564,7 +605,7 @@ function DiagnosticoView({
 
       <div className="mt-4 rounded-2xl border border-border bg-secondary/60 p-5">
         <p className="text-sm font-semibold text-foreground">
-          O que você receberá no relatório completo
+          O que acontece depois do diagnóstico
         </p>
         <div className="mt-3 flex flex-col gap-2">
           {beneficiosRelatorio.map((beneficio) => (
@@ -581,7 +622,7 @@ function DiagnosticoView({
       </div>
 
       <Button size="lg" className="mt-6" onClick={onContinuar}>
-        Receber relatório completo
+        Quero participar
         <ArrowRight className="size-4" />
       </Button>
     </div>
@@ -613,6 +654,7 @@ function PesquisaView({
   lead,
   pesquisa,
   respostas,
+  querParticipar,
   setPesquisa,
   onFinalizar,
 }: {
@@ -620,6 +662,7 @@ function PesquisaView({
   lead: { nome: string; email: string; whatsapp: string }
   pesquisa: Pesquisa
   respostas: Respostas
+  querParticipar: string
   setPesquisa: React.Dispatch<React.SetStateAction<Pesquisa>>
   onFinalizar: () => void
 }) {
@@ -649,6 +692,7 @@ function PesquisaView({
       diagnostico,
       lead,
       pesquisa,
+      querParticipar,
       enviadoEm: new Date().toISOString(),
       origem: capturarOrigemTrafego(),
     }

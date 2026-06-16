@@ -13,6 +13,7 @@ export type LeadPayload = {
   respostas: Respostas
   diagnostico: Diagnostico
   pesquisa: Pesquisa
+  querParticipar: string
   origem: OrigemTrafego
 }
 
@@ -36,37 +37,38 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
   })
 
   const sheets = google.sheets({ version: 'v4', auth })
-  const { lead, respostas, diagnostico, pesquisa, origem } = payload
+  const { lead, respostas, diagnostico, pesquisa, querParticipar, origem } = payload
 
   const row = [
-    new Date().toISOString(),           // createdAt
-    lead.nome,                          // nome
-    lead.email,                         // email
-    lead.whatsapp,                      // whatsapp
-    respostas.meta ?? '',               // metaFinanceira
-    respostas.pacientes ?? '',          // pacientesAtivos
-    respostas.valorSessao ?? '',        // valorSessao
-    respostas.exclusividade ?? '',      // exclusividade
-    respostas.captacao ?? '',           // captacao
-    respostas.dificuldade ?? '',        // dificuldade
-    respostas.instagram ?? '',          // instagram
-    respostas.objetivo ?? '',           // objetivo
-    diagnostico.nota,                   // nota
-    diagnostico.gargalo,                // gargalo
-    diagnostico.atual,                  // faturamentoAtual
-    diagnostico.pacientesNecessarios,   // pacientesNecessarios
-    pesquisa.funcionalidade.join(', '), // funcionalidadesDesejadas
-    pesquisa.preco,                     // precoAceitavel
-    pesquisa.problema,                  // textoLivre
-    origem.utm_source,                  // utm_source
-    origem.utm_medium,                  // utm_medium
-    origem.utm_campaign,                // utm_campaign
-    origem.referrer,                    // referrer
+    new Date().toISOString(),           // A createdAt
+    lead.nome,                          // B nome
+    lead.email,                         // C email
+    lead.whatsapp,                      // D whatsapp
+    respostas.meta ?? '',               // E metaFinanceira
+    respostas.pacientes ?? '',          // F pacientesAtivos
+    respostas.valorSessao ?? '',        // G valorSessao
+    respostas.exclusividade ?? '',      // H exclusividade
+    respostas.captacao ?? '',           // I captacao
+    respostas.dificuldade ?? '',        // J dificuldade
+    respostas.instagram ?? '',          // K instagram
+    respostas.objetivo ?? '',           // L objetivo
+    diagnostico.nota,                   // M nota
+    diagnostico.gargalo,                // N gargalo
+    diagnostico.atual,                  // O faturamentoAtual
+    diagnostico.pacientesNecessarios,   // P pacientesNecessarios
+    pesquisa.funcionalidade.join(', '), // Q funcionalidadesDesejadas
+    pesquisa.preco,                     // R precoAceitavel
+    pesquisa.problema,                  // S textoLivre
+    origem.utm_source,                  // T utm_source
+    origem.utm_medium,                  // U utm_medium
+    origem.utm_campaign,                // V utm_campaign
+    origem.referrer,                    // W referrer
+    querParticipar,                     // X querParticipar
   ]
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: 'A:W',
+    range: 'A:X',
     valueInputOption: 'RAW',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: [row] },

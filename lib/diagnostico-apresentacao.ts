@@ -144,9 +144,9 @@ export function gerarRecomendacoes(gargalo: string): string[] {
 
 export function gerarBeneficiosRelatorio(): string[] {
   return [
-    'Plano personalizado para os próximos 90 dias',
-    'Recomendações específicas para seu principal gargalo',
-    'Comparação com profissionais no mesmo estágio',
-    'Convite para participar dos próximos testes',
+    'Você ajudará a definir as próximas funcionalidades da plataforma.',
+    'Receberá novidades sobre a evolução do projeto.',
+    'Poderá participar dos próximos testes.',
+    'Poderá compartilhar sua experiência em uma conversa rápida.',
   ]
 }
