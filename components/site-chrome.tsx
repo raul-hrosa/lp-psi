@@ -16,7 +16,7 @@ export function SiteHeader({ onAbrirQuiz }: { onAbrirQuiz: () => void }) {
           </span>
         </div>
         <Button onClick={onAbrirQuiz} className="hidden sm:inline-flex">
-          Calcular gratis
+          Calcular grátis
           <ArrowRight className="size-4" />
         </Button>
       </div>
@@ -29,10 +29,10 @@ export function CtaFinal({ onAbrirQuiz }: { onAbrirQuiz: () => void }) {
     <section className="px-6 pb-20">
       <div className="mx-auto max-w-4xl rounded-3xl bg-primary px-8 py-14 text-center text-primary-foreground lg:py-16">
         <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          Descubra hoje o que separa voce do consultorio dos seus sonhos
+          Descubra hoje o que separa você do consultório dos seus sonhos
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/85">
-          E gratuito, leva menos de 2 minutos e o resultado aparece na hora.
+          É gratuito, leva menos de 2 minutos e o resultado aparece na hora.
         </p>
         <Button
           size="lg"
@@ -63,15 +63,15 @@ export function SiteFooter() {
         <div className="flex flex-col items-center gap-2 sm:items-end">
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <a href="/politica-de-privacidade" className="hover:text-foreground">
-              Politica de Privacidade
+              Política de Privacidade
             </a>
             <a href="/termos-de-uso" className="hover:text-foreground">
               Termos de Uso
             </a>
           </div>
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} ConsultorioPleno. Diagnostico em fase
-            de validacao.
+            &copy; {new Date().getFullYear()} ConsultorioPleno. Diagnóstico em fase
+            de validação.
           </p>
         </div>
       </div>

@@ -40,9 +40,9 @@ type Etapa = 'questionario' | 'processando' | 'diagnostico' | 'lead' | 'final'
 type Pesquisa = { funcionalidade: string[]; preco: string; problema: string }
 
 const passosProcessamento = [
-  'Analisando seu consultorio...',
+  'Analisando seu consultório...',
   'Comparando com profissionais do mesmo perfil...',
-  'Gerando diagnostico personalizado...',
+  'Gerando diagnóstico personalizado...',
 ]
 
 const agendamentoUrl = process.env.NEXT_PUBLIC_AGENDAMENTO_URL
@@ -178,7 +178,7 @@ export function QuizModal({
         )}
       >
         <DialogTitle className="sr-only">
-          Diagnostico gratuito do consultorio
+          Diagnóstico gratuito do consultório
         </DialogTitle>
 
         {etapa === 'questionario' && (
@@ -283,7 +283,7 @@ export function QuizModal({
               </Button>
               <Button onClick={avancar} disabled={!respostaAtual} size="lg">
                 {indice === perguntas.length - 1
-                  ? 'Ver diagnostico'
+                  ? 'Ver diagnóstico'
                   : 'Continuar'}
                 <ArrowRight className="size-4" />
               </Button>
@@ -355,14 +355,14 @@ export function QuizModal({
           <div className="flex flex-col px-6 py-8">
             <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
               <Sparkles className="size-3.5" />
-              Quase la
+              Quase lá
             </span>
             <h2 className="text-balance text-xl font-semibold text-foreground">
-              Deixe seu contato para participar dos proximos testes
+              Deixe seu contato para participar dos próximos testes
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Vamos usar suas respostas para validar a plataforma e entrar em
-              contato com novidades sobre o diagnostico.
+              contato com novidades sobre o diagnóstico.
             </p>
 
             <div className="mt-6 flex flex-col gap-4">
@@ -413,7 +413,7 @@ export function QuizModal({
                   className="mt-1 size-4 shrink-0"
                 />
                 <span>
-                  Concordo em receber meu diagnostico e comunicacoes sobre a
+                  Concordo em receber meu diagnóstico e comunicações sobre a
                   plataforma.
                 </span>
               </label>
@@ -465,10 +465,10 @@ function DiagnosticoView({
     <div className="flex max-h-[80vh] flex-col overflow-y-auto px-6 py-8">
       <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
         <Sparkles className="size-3.5" />
-        Diagnostico personalizado
+        Diagnóstico personalizado
       </span>
       <h2 className="text-balance text-xl font-semibold text-foreground">
-        Seu diagnostico esta pronto
+        Seu diagnóstico está pronto
       </h2>
 
       <div className="mt-6 flex items-center gap-4 rounded-2xl border border-border bg-secondary/60 p-5">
@@ -479,11 +479,11 @@ function DiagnosticoView({
         </div>
         <div>
           <p className="text-sm font-medium text-foreground">
-            Maturidade do consultorio
+            Maturidade do consultório
           </p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Esta nota representa o estagio atual do seu consultorio em relacao
-            a meta desejada.
+            Esta nota representa o estágio atual do seu consultório em relação
+            à meta desejada.
           </p>
         </div>
       </div>
@@ -517,7 +517,7 @@ function DiagnosticoView({
 
       <div className="mt-4 rounded-2xl border border-border bg-card p-5">
         <p className="text-sm font-semibold text-foreground">
-          Interpretacao do diagnostico
+          Interpretação do diagnóstico
         </p>
         <div className="mt-3 flex flex-col gap-4">
           {resumo.map((paragrafo) => (
@@ -546,7 +546,7 @@ function DiagnosticoView({
 
       <div className="mt-4 rounded-2xl border border-border bg-card p-5">
         <p className="text-sm font-semibold text-foreground">
-          Proximas acoes recomendadas
+          Próximas ações recomendadas
         </p>
         <div className="mt-3 flex flex-col gap-2">
           {recomendacoes.map((recomendacao) => (
@@ -564,7 +564,7 @@ function DiagnosticoView({
 
       <div className="mt-4 rounded-2xl border border-border bg-secondary/60 p-5">
         <p className="text-sm font-semibold text-foreground">
-          O que voce recebera no relatorio completo
+          O que você receberá no relatório completo
         </p>
         <div className="mt-3 flex flex-col gap-2">
           {beneficiosRelatorio.map((beneficio) => (
@@ -581,7 +581,7 @@ function DiagnosticoView({
       </div>
 
       <Button size="lg" className="mt-6" onClick={onContinuar}>
-        Receber relatorio completo
+        Receber relatório completo
         <ArrowRight className="size-4" />
       </Button>
     </div>
@@ -661,7 +661,7 @@ function PesquisaView({
 
     if (!resposta.ok) {
       setErroEnvio(
-        'Nao foi possivel salvar suas respostas agora. Tente novamente em instantes.',
+        'Não foi possível salvar suas respostas agora. Tente novamente em instantes.',
       )
       setEnviando(false)
       return
@@ -721,12 +721,12 @@ function PesquisaView({
         Antes de finalizar, queremos te ouvir
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Duas perguntas rapidas para construirmos a solucao ideal para voce.
+        Duas perguntas rápidas para construirmos a solução ideal para você.
       </p>
 
       <div className="mt-6">
         <p className="text-sm font-medium text-foreground">
-          Qual funcionalidade mais ajudaria voce hoje?
+          Qual funcionalidade mais ajudaria você hoje?
         </p>
         <div className="mt-3 flex flex-col gap-2">
           {opcoesFuncionalidade.map((op) => (
@@ -742,7 +742,7 @@ function PesquisaView({
 
       <div className="mt-6">
         <p className="text-sm font-medium text-foreground">
-          Quanto voce pagaria por uma solucao que resolvesse esse problema?
+          Quanto você pagaria por uma solução que resolvesse esse problema?
         </p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {opcoesPreco.map((op) => (
@@ -758,7 +758,7 @@ function PesquisaView({
 
       <div className="mt-6">
         <Label htmlFor="problema-consultorio">
-          Se voce pudesse resolver apenas um problema do seu consultorio hoje,
+          Se você pudesse resolver apenas um problema do seu consultório hoje,
           qual seria?
         </Label>
         <textarea
@@ -768,7 +768,7 @@ function PesquisaView({
           onChange={(e) =>
             setPesquisa((p) => ({ ...p, problema: e.target.value }))
           }
-          placeholder="Ex.: Tenho dificuldade em conseguir pacientes, nao sei quanto cobrar ou nao consigo manter uma agenda cheia."
+          placeholder="Ex.: Tenho dificuldade em conseguir pacientes, não sei quanto cobrar ou não consigo manter uma agenda cheia."
           className="mt-3 min-h-28 w-full resize-none rounded-lg border border-input bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
         <p className="mt-1 text-right text-xs text-muted-foreground">

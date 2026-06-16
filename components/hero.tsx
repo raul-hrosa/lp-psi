@@ -38,7 +38,7 @@ export function Hero({ onAbrirQuiz }: { onAbrirQuiz: () => void }) {
             <div>
               <p className="text-2xl font-bold text-foreground">Gratuito</p>
               <p className="text-xs text-muted-foreground">
-                diagnostico inicial
+                diagnóstico inicial
               </p>
             </div>
             <div className="h-10 w-px bg-border" />
