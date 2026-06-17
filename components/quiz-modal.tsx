@@ -171,7 +171,7 @@ export function QuizModal({
     consentimento
 
   return (
-    <Dialog open={open} onOpenChange={fechar}>
+    <Dialog open={open} onOpenChange={fechar} disablePointerDismissal>
       <DialogContent
         showCloseButton={etapa !== 'processando'}
         className={cn(
