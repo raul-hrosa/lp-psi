@@ -56,11 +56,19 @@ export function SlotPicker({ lead, onConfirmar }: SlotPickerProps) {
     setSlots([])
     setErro('')
     setCarregandoSlots(true)
-    fetch(`/api/slots?date=${dataSelecionada}`)
+
+    const controller = new AbortController()
+
+    fetch(`/api/slots?date=${dataSelecionada}`, { signal: controller.signal })
       .then((r) => r.json())
       .then((data) => setSlots(data.slots ?? []))
-      .catch(() => setErro('Não foi possível carregar os horários. Tente novamente.'))
+      .catch((err) => {
+        if (err.name === 'AbortError') return
+        setErro('Não foi possível carregar os horários. Tente novamente.')
+      })
       .finally(() => setCarregandoSlots(false))
+
+    return () => controller.abort()
   }, [dataSelecionada])
 
   async function confirmar() {
