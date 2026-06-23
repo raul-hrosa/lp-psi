@@ -17,6 +17,7 @@ function makeClient() {
   return google.calendar({ version: 'v3', auth })
 }
 
+// Brazil abolished DST in 2019, so -03:00 is permanently correct for America/Sao_Paulo
 function addMinutes(localDateTime: string, minutes: number): string {
   // localDateTime is "YYYY-MM-DDTHH:MM:SS" (no tz suffix)
   const d = new Date(localDateTime + '-03:00')
@@ -117,6 +118,8 @@ export async function criarLembreteWhatsApp(params: {
 
   const today = new Date()
     .toLocaleDateString('en-CA', { timeZone: TIMEZONE }) // "YYYY-MM-DD"
+  const tomorrow = new Date(Date.now() + 86_400_000)
+    .toLocaleDateString('en-CA', { timeZone: TIMEZONE }) // "YYYY-MM-DD"
 
   await calendar.events.insert({
     calendarId: CALENDAR_ID,
@@ -124,7 +127,7 @@ export async function criarLembreteWhatsApp(params: {
       summary: `WhatsApp — ${nome}`,
       description: `WhatsApp: ${whatsapp}\nEmail: ${email}`,
       start: { date: today },
-      end: { date: today },
+      end: { date: tomorrow },
     },
   })
 }
