@@ -28,11 +28,11 @@ export const perguntas: Pergunta[] = [
     placeholder: '8.000,00',
   },
   {
-    id: 'pacientes',
-    titulo: 'Quantos pacientes ativos você possui?',
-    descricao: 'Considere apenas pacientes em atendimento recorrente.',
+    id: 'atendimentos',
+    titulo: 'Quantos atendimentos você realiza em média por mês?',
+    descricao: 'Ex.: 20 atendimentos/mês, 40 atendimentos/mês, 80 atendimentos/mês.',
     tipo: 'numero',
-    placeholder: '4',
+    placeholder: '40',
   },
   {
     id: 'valorSessao',
@@ -112,7 +112,7 @@ export type Diagnostico = {
   gargalo: string
   meta: number
   atual: number
-  pacientesNecessarios: number
+  atendimentosNecessarios: number
 }
 
 const rotulosGargalo: Record<string, string> = {
@@ -125,20 +125,16 @@ const rotulosGargalo: Record<string, string> = {
 
 export function calcularDiagnostico(respostas: Respostas): Diagnostico {
   const meta = parseMoeda(respostas.meta ?? '')
-  const pacientes = Number((respostas.pacientes ?? '').replace(/\D/g, '')) || 0
+  const atendimentos = Number((respostas.atendimentos ?? '').replace(/\D/g, '')) || 0
   const valorSessao = parseMoeda(respostas.valorSessao ?? '')
 
-  // Estima 4 sessões por paciente no mês
-  const sessoesMes = 4
-  const atual = pacientes * valorSessao * sessoesMes
-  const faturamentoPorPaciente = valorSessao * sessoesMes
+  const atual = atendimentos * valorSessao
 
-  const pacientesNecessarios =
-    faturamentoPorPaciente > 0
-      ? Math.max(0, Math.ceil(meta / faturamentoPorPaciente) - pacientes)
+  const atendimentosNecessarios =
+    valorSessao > 0
+      ? Math.max(0, Math.ceil(meta / valorSessao) - atendimentos)
       : 0
 
-  // Nota: proporção da meta atingida + ajustes por perfil
   let nota = meta > 0 ? Math.round((atual / meta) * 60) : 30
   nota = Math.min(nota, 60)
 
@@ -167,7 +163,7 @@ export function calcularDiagnostico(respostas: Respostas): Diagnostico {
     gargalo,
     meta,
     atual,
-    pacientesNecessarios,
+    atendimentosNecessarios,
   }
 }
 
@@ -186,6 +182,15 @@ export const opcoesPreco: OpcaoPergunta[] = [
   { valor: '49', rotulo: 'Até R$49' },
   { valor: '99', rotulo: 'Até R$99' },
   { valor: '100+', rotulo: 'Mais de R$99' },
+]
+
+export const opcoesMainPriority: OpcaoPergunta[] = [
+  { valor: 'mais-pacientes', rotulo: 'Conseguir mais pacientes' },
+  { valor: 'aumentar-faturamento', rotulo: 'Aumentar meu faturamento' },
+  { valor: 'organizar-rotina', rotulo: 'Organizar minha rotina' },
+  { valor: 'melhorar-divulgacao', rotulo: 'Melhorar minha divulgação' },
+  { valor: 'reduzir-cancelamentos', rotulo: 'Reduzir cancelamentos' },
+  { valor: 'outro', rotulo: 'Outro' },
 ]
 
 export function formatarReal(valor: number): string {
