@@ -27,6 +27,7 @@ import {
   calcularDiagnostico,
   formatarReal,
   opcoesFuncionalidade,
+  opcoesMainPriority,
   opcoesPreco,
   perguntas,
   type Diagnostico,
@@ -37,7 +38,7 @@ import { capturarOrigemTrafego } from '@/lib/trafego'
 import { cn } from '@/lib/utils'
 
 type Etapa = 'questionario' | 'processando' | 'diagnostico' | 'lead' | 'participacao' | 'final'
-type Pesquisa = { funcionalidade: string[]; preco: string; problema: string }
+type Pesquisa = { funcionalidade: string[]; preco: string; mainPriority: string; mainChallenge: string }
 
 const passosProcessamento = [
   'Analisando seu consultório...',
@@ -62,10 +63,13 @@ export function QuizModal({
   const [lead, setLead] = useState({ nome: '', email: '', whatsapp: '' })
   const [consentimento, setConsentimento] = useState(false)
   const [querParticipar, setQueryParticipar] = useState('')
+  const [participacaoConfirmada, setParticipacaoConfirmada] = useState(false)
+  const [contactPreference, setContactPreference] = useState('')
   const [pesquisa, setPesquisa] = useState<Pesquisa>({
     funcionalidade: [],
     preco: '',
-    problema: '',
+    mainPriority: '',
+    mainChallenge: '',
   })
 
   const perguntaAtual = perguntas[indice]
@@ -90,7 +94,9 @@ export function QuizModal({
     setLead({ nome: '', email: '', whatsapp: '' })
     setConsentimento(false)
     setQueryParticipar('')
-    setPesquisa({ funcionalidade: [], preco: '', problema: '' })
+    setParticipacaoConfirmada(false)
+    setContactPreference('')
+    setPesquisa({ funcionalidade: [], preco: '', mainPriority: '', mainChallenge: '' })
   }
 
   function fechar(aberto: boolean) {
@@ -438,39 +444,84 @@ export function QuizModal({
 
         {etapa === 'participacao' && (
           <div className="flex flex-col items-center px-6 py-12 text-center">
-            <div className="mb-5 flex size-14 items-center justify-center rounded-full bg-accent text-primary">
-              <Sparkles className="size-7" />
-            </div>
-            <h2 className="text-xl font-semibold text-foreground">
-              Gostaria de ajudar a construir esta plataforma?
-            </h2>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Uma conversa rápida de 15 minutos ajuda a entender melhor os desafios
-              de psicólogos em início de carreira.
-            </p>
-            <div className="mt-8 flex w-full max-w-xs flex-col gap-3">
-              <Button
-                size="lg"
-                onClick={() => {
-                  track('Participacao Respondida', { querParticipar: 'Sim' })
-                  setQueryParticipar('Sim')
-                  setEtapa('final')
-                }}
-              >
-                Quero participar
-                <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  track('Participacao Respondida', { querParticipar: 'Não' })
-                  setQueryParticipar('Não')
-                  setEtapa('final')
-                }}
-              >
-                Agora não
-              </Button>
-            </div>
+            {!participacaoConfirmada ? (
+              <>
+                <div className="mb-5 flex size-14 items-center justify-center rounded-full bg-accent text-primary">
+                  <Sparkles className="size-7" />
+                </div>
+                <h2 className="text-xl font-semibold text-foreground">
+                  Gostaria de aprofundar esse diagnóstico?
+                </h2>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                  Estamos conversando com psicólogos para entender melhor os desafios
+                  do início da carreira. Uma conversa rápida de 15 minutos pode nos
+                  ajudar a construir soluções mais úteis para a profissão.
+                </p>
+                <div className="mt-8 flex w-full max-w-xs flex-col gap-3">
+                  <Button
+                    size="lg"
+                    onClick={() => {
+                      track('Participacao Respondida', { querParticipar: 'Sim' })
+                      setQueryParticipar('Sim')
+                      setParticipacaoConfirmada(true)
+                    }}
+                  >
+                    Quero conversar
+                    <ArrowRight className="size-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      track('Participacao Respondida', { querParticipar: 'Não' })
+                      setQueryParticipar('Não')
+                      setEtapa('final')
+                    }}
+                  >
+                    Agora não
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mb-5 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Check className="size-7" />
+                </div>
+                <h2 className="text-xl font-semibold text-foreground">
+                  Obrigado pelo interesse!
+                </h2>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                  Estamos conversando com psicólogos para entender melhor os desafios
+                  do início da carreira e validar possíveis soluções. Nossa equipe
+                  analisará suas respostas e entrará em contato em até 48 horas úteis.
+                </p>
+                <div className="mt-8 w-full max-w-xs text-left">
+                  <p className="text-sm font-medium text-foreground">
+                    Como você prefere que entremos em contato?
+                  </p>
+                  <div className="mt-3 flex flex-col gap-2">
+                    <OpcaoBotao
+                      selecionado={contactPreference === 'whatsapp'}
+                      rotulo="WhatsApp"
+                      onClick={() => setContactPreference('whatsapp')}
+                    />
+                    <OpcaoBotao
+                      selecionado={contactPreference === 'phone'}
+                      rotulo="Ligação"
+                      onClick={() => setContactPreference('phone')}
+                    />
+                  </div>
+                  <Button
+                    size="lg"
+                    className="mt-6 w-full"
+                    disabled={!contactPreference}
+                    onClick={() => setEtapa('final')}
+                  >
+                    Continuar
+                    <ArrowRight className="size-4" />
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -481,6 +532,7 @@ export function QuizModal({
             pesquisa={pesquisa}
             respostas={respostas}
             querParticipar={querParticipar}
+            contactPreference={contactPreference}
             setPesquisa={setPesquisa}
             onFinalizar={() => fechar(false)}
           />
@@ -497,7 +549,7 @@ function DiagnosticoView({
   diagnostico: Diagnostico
   onContinuar: () => void
 }) {
-  const { nota, gargalo, meta, atual, pacientesNecessarios } = diagnostico
+  const { nota, gargalo, meta, atual, atendimentosNecessarios } = diagnostico
   const resumo = gerarResumoDiagnostico(diagnostico)
   const recomendacoes = gerarRecomendacoes(gargalo)
   const beneficiosRelatorio = gerarBeneficiosRelatorio()
@@ -537,11 +589,11 @@ function DiagnosticoView({
         />
         <Cartao
           icone={<Users className="size-4" />}
-          rotulo="Pacientes para a meta"
+          rotulo="Atendimentos para a meta"
           valor={
-            pacientesNecessarios === 0
-              ? 'Meta de pacientes atingida'
-              : `Faltam ${pacientesNecessarios} pacientes`
+            atendimentosNecessarios === 0
+              ? 'Meta de atendimentos atingida'
+              : `Faltam ${atendimentosNecessarios} atendimentos`
           }
         />
         <Cartao
@@ -655,6 +707,7 @@ function PesquisaView({
   pesquisa,
   respostas,
   querParticipar,
+  contactPreference,
   setPesquisa,
   onFinalizar,
 }: {
@@ -663,13 +716,14 @@ function PesquisaView({
   pesquisa: Pesquisa
   respostas: Respostas
   querParticipar: string
+  contactPreference: string
   setPesquisa: React.Dispatch<React.SetStateAction<Pesquisa>>
   onFinalizar: () => void
 }) {
   const [enviado, setEnviado] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [erroEnvio, setErroEnvio] = useState('')
-  const completo = pesquisa.funcionalidade.length > 0 && pesquisa.preco
+  const completo = pesquisa.funcionalidade.length > 0 && !!pesquisa.preco && !!pesquisa.mainPriority
 
   function alternarFuncionalidade(valor: string) {
     setPesquisa((p) => {
@@ -693,6 +747,7 @@ function PesquisaView({
       lead,
       pesquisa,
       querParticipar,
+      contactPreference,
       enviadoEm: new Date().toISOString(),
       origem: capturarOrigemTrafego(),
     }
@@ -765,7 +820,7 @@ function PesquisaView({
         Antes de finalizar, queremos te ouvir
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Duas perguntas rápidas para construirmos a solução ideal para você.
+        Algumas perguntas para construirmos a solução ideal para você.
       </p>
 
       <div className="mt-6">
@@ -801,22 +856,38 @@ function PesquisaView({
       </div>
 
       <div className="mt-6">
-        <Label htmlFor="problema-consultorio">
-          Se você pudesse resolver apenas um problema do seu consultório hoje,
-          qual seria?
+        <p className="text-sm font-medium text-foreground">
+          Se você pudesse resolver apenas um problema da sua carreira hoje, qual seria?
+        </p>
+        <div className="mt-3 flex flex-col gap-2">
+          {opcoesMainPriority.map((op) => (
+            <OpcaoBotao
+              key={op.valor}
+              selecionado={pesquisa.mainPriority === op.valor}
+              rotulo={op.rotulo}
+              onClick={() => setPesquisa((p) => ({ ...p, mainPriority: op.valor }))}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <Label htmlFor="maior-desafio">
+          Qual é o maior desafio que você enfrenta hoje na sua carreira?{' '}
+          <span className="font-normal text-muted-foreground">(opcional)</span>
         </Label>
         <textarea
-          id="problema-consultorio"
-          value={pesquisa.problema}
+          id="maior-desafio"
+          value={pesquisa.mainChallenge}
           maxLength={500}
           onChange={(e) =>
-            setPesquisa((p) => ({ ...p, problema: e.target.value }))
+            setPesquisa((p) => ({ ...p, mainChallenge: e.target.value }))
           }
           placeholder="Ex.: Tenho dificuldade em conseguir pacientes, não sei quanto cobrar ou não consigo manter uma agenda cheia."
           className="mt-3 min-h-28 w-full resize-none rounded-lg border border-input bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
         <p className="mt-1 text-right text-xs text-muted-foreground">
-          {pesquisa.problema.length}/500
+          {pesquisa.mainChallenge.length}/500
         </p>
       </div>
 
