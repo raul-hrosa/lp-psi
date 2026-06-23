@@ -43,7 +43,7 @@ const conteudosPorGargalo: Record<string, ConteudoGargalo> = {
     recomendacoes: [
       'Registrar todas as entradas e despesas do consultório esta semana.',
       'Definir uma meta mensal de faturamento e revisar o progresso toda sexta-feira.',
-      'Acompanhar pacientes ativos, sessões realizadas e faltas em uma planilha simples.',
+      'Acompanhar atendimentos realizados, faltas e agenda mensal em uma planilha simples.',
       'Separar uma conta ou categoria específica para os custos do consultório.',
     ],
   },
@@ -73,10 +73,10 @@ function obterConteudoGargalo(gargalo: string): ConteudoGargalo {
   return conteudosPorGargalo[gargalo] ?? conteudosPorGargalo['Captacao de pacientes']
 }
 
-function formatarPacientes(pacientesNecessarios: number): string {
-  if (pacientesNecessarios === 0) return '0 pacientes adicionais'
-  if (pacientesNecessarios === 1) return '1 paciente adicional'
-  return `${pacientesNecessarios} pacientes adicionais`
+function formatarAtendimentos(atendimentosNecessarios: number): string {
+  if (atendimentosNecessarios === 0) return '0 atendimentos mensais'
+  if (atendimentosNecessarios === 1) return '1 atendimento mensal'
+  return `${atendimentosNecessarios} atendimentos mensais`
 }
 
 export function gerarMensagemMaturidade(nota: number): string {
@@ -94,7 +94,7 @@ export function gerarMensagemMaturidade(nota: number): string {
 export function gerarResumoDiagnostico(
   diagnostico: Diagnostico,
 ): ParagrafoResumo[] {
-  const { nota, gargalo, meta, atual, pacientesNecessarios } = diagnostico
+  const { nota, gargalo, meta, atual, atendimentosNecessarios } = diagnostico
   const conteudo = obterConteudoGargalo(gargalo)
 
   return [
@@ -123,7 +123,7 @@ export function gerarResumoDiagnostico(
         { texto: ' por mês. Para chegar a ' },
         { texto: formatarReal(meta), destaque: true },
         { texto: ', faltam aproximadamente ' },
-        { texto: formatarPacientes(pacientesNecessarios), destaque: true },
+        { texto: formatarAtendimentos(atendimentosNecessarios), destaque: true },
         { texto: '.' },
       ],
     },
