@@ -1,11 +1,26 @@
 import { NextResponse } from 'next/server'
-import { appendLead } from '@/lib/sheets'
+import { appendLeadParcial, updateLeadSurvey } from '@/lib/sheets'
 
 export async function POST(request: Request) {
   const payload = await request.json()
+  let { rowNumber } = payload
 
   try {
-    await appendLead(payload)
+    if (!rowNumber) {
+      rowNumber = await appendLeadParcial({
+        lead: payload.lead,
+        respostas: payload.respostas,
+        diagnostico: payload.diagnostico,
+        origem: payload.origem,
+      })
+    }
+
+    await updateLeadSurvey(rowNumber, {
+      pesquisa: payload.pesquisa,
+      querParticipar: payload.querParticipar,
+      contactPreference: payload.contactPreference,
+      meetLink: payload.meetLink ?? '',
+    })
   } catch (error) {
     console.error('[api/diagnostico] erro:', error)
     return NextResponse.json(

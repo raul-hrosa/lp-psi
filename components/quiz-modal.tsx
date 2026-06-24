@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import {
   ArrowLeft,
@@ -61,6 +61,7 @@ export function QuizModal({
   const [consentimento, setConsentimento] = useState(false)
   const [querParticipar, setQueryParticipar] = useState('')
   const [participacaoConfirmada, setParticipacaoConfirmada] = useState(false)
+  const sheetRowRef = useRef<Promise<number>>(Promise.resolve(0))
   const [pesquisa, setPesquisa] = useState<Pesquisa>({
     funcionalidade: [],
     preco: '',
@@ -135,7 +136,7 @@ export function QuizModal({
     if (indice < perguntas.length - 1) {
       setIndice((i) => i + 1)
     } else {
-      iniciarProcessamento()
+      setEtapa('lead')
     }
   }
 
@@ -144,6 +145,17 @@ export function QuizModal({
   }
 
   function iniciarProcessamento() {
+    const resultado = calcularDiagnostico(respostas)
+
+    sheetRowRef.current = fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lead, respostas, diagnostico: resultado, origem: capturarOrigemTrafego() }),
+    })
+      .then((r) => r.json())
+      .then((d) => d.rowNumber ?? 0)
+      .catch(() => 0)
+
     setEtapa('processando')
     setPassoProc(0)
     const intervalo = setInterval(() => {
@@ -157,7 +169,6 @@ export function QuizModal({
     }, 1300)
 
     setTimeout(() => {
-      const resultado = calcularDiagnostico(respostas)
       setDiagnostico(resultado)
       track('Diagnostico Concluido', {
         nota: resultado.nota,
@@ -315,9 +326,7 @@ export function QuizModal({
                 Voltar
               </Button>
               <Button onClick={avancar} disabled={!podeContinuar} size="lg">
-                {indice === perguntas.length - 1
-                  ? 'Ver diagnóstico'
-                  : 'Continuar'}
+                Continuar
                 <ArrowRight className="size-4" />
               </Button>
             </div>
@@ -380,7 +389,7 @@ export function QuizModal({
         {etapa === 'diagnostico' && diagnostico && (
           <DiagnosticoView
             diagnostico={diagnostico}
-            onContinuar={() => setEtapa('lead')}
+            onContinuar={() => setEtapa('participacao')}
           />
         )}
 
@@ -391,11 +400,11 @@ export function QuizModal({
               Quase lá
             </span>
             <h2 className="text-balance text-xl font-semibold text-foreground">
-              Deixe seu contato para participar dos próximos testes
+              Seu diagnóstico está sendo preparado
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Vamos usar suas respostas para validar a plataforma e entrar em
-              contato com novidades sobre o diagnóstico.
+              Deixe seu contato para receber o diagnóstico e acompanhar as
+              novidades da plataforma.
             </p>
 
             <div className="mt-6 flex flex-col gap-4">
@@ -458,7 +467,7 @@ export function QuizModal({
               disabled={!leadValido}
               onClick={() => {
                 track('Lead Capturado')
-                setEtapa('participacao')
+                iniciarProcessamento()
               }}
             >
               Continuar
@@ -554,6 +563,7 @@ export function QuizModal({
             pesquisa={pesquisa}
             respostas={respostas}
             querParticipar={querParticipar}
+            sheetRowPromise={sheetRowRef.current}
             setPesquisa={setPesquisa}
             onFinalizar={() => fechar(false)}
           />
@@ -728,6 +738,7 @@ function PesquisaView({
   pesquisa,
   respostas,
   querParticipar,
+  sheetRowPromise,
   setPesquisa,
   onFinalizar,
 }: {
@@ -736,6 +747,7 @@ function PesquisaView({
   pesquisa: Pesquisa
   respostas: Respostas
   querParticipar: string
+  sheetRowPromise: Promise<number>
   setPesquisa: React.Dispatch<React.SetStateAction<Pesquisa>>
   onFinalizar: () => void
 }) {
@@ -760,15 +772,18 @@ function PesquisaView({
     setEnviando(true)
     setErroEnvio('')
 
+    const rowNumber = await sheetRowPromise
+
     const payload = {
+      rowNumber,
+      lead,
       respostas,
       diagnostico,
-      lead,
+      origem: capturarOrigemTrafego(),
       pesquisa,
       querParticipar,
       contactPreference: 'whatsapp',
-      enviadoEm: new Date().toISOString(),
-      origem: capturarOrigemTrafego(),
+      meetLink: '',
     }
 
     const resposta = await fetch('/api/diagnostico', {
