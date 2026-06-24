@@ -7,16 +7,6 @@ export async function POST(request: Request) {
 
   try {
     await appendLead(payload)
-
-    if (payload.contactPreference === 'whatsapp' && payload.lead) {
-      await criarLembreteWhatsApp({
-        nome: payload.lead.nome,
-        email: payload.lead.email,
-        whatsapp: payload.lead.whatsapp,
-      })
-    }
-
-    return NextResponse.json({ ok: true })
   } catch (error) {
     console.error('[api/diagnostico] erro:', error)
     return NextResponse.json(
@@ -24,4 +14,14 @@ export async function POST(request: Request) {
       { status: 502 },
     )
   }
+
+  if (payload.contactPreference === 'whatsapp' && payload.lead) {
+    criarLembreteWhatsApp({
+      nome: payload.lead.nome,
+      email: payload.lead.email,
+      whatsapp: payload.lead.whatsapp,
+    }).catch((err) => console.error('[api/diagnostico] lembrete WhatsApp falhou:', err))
+  }
+
+  return NextResponse.json({ ok: true })
 }
