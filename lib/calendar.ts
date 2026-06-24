@@ -93,7 +93,6 @@ export async function criarEventoMeet(params: {
       summary: `Conversa VisaPsi — ${nome}`,
       start: { dateTime: startLocal + '-03:00', timeZone: TIMEZONE },
       end: { dateTime: endLocal + '-03:00', timeZone: TIMEZONE },
-      attendees: [{ email }],
       conferenceData: {
         createRequest: {
           requestId: `visapsi-${Date.now()}`,
