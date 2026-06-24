@@ -81,36 +81,21 @@ export async function criarEventoMeet(params: {
   slot: { date: string; time: string }
 }): Promise<{ meetLink: string; startTime: string }> {
   const calendar = makeClient()
-  const { nome, email, slot } = params
+  const { nome, slot } = params
 
   const startLocal = `${slot.date}T${slot.time}:00`
   const endLocal = addMinutes(startLocal, SLOT_MINUTES)
 
-  const { data } = await calendar.events.insert({
+  await calendar.events.insert({
     calendarId: CALENDAR_ID,
-    conferenceDataVersion: 1,
     requestBody: {
       summary: `Conversa VisaPsi — ${nome}`,
       start: { dateTime: startLocal + '-03:00', timeZone: TIMEZONE },
       end: { dateTime: endLocal + '-03:00', timeZone: TIMEZONE },
-      conferenceData: {
-        createRequest: {
-          requestId: `visapsi-${Date.now()}`,
-          conferenceSolutionKey: { type: 'hangoutsMeet' },
-        },
-      },
     },
   })
 
-  const meetLink =
-    data.conferenceData?.entryPoints?.find(
-      (ep) => ep.entryPointType === 'video',
-    )?.uri ?? ''
-
-  if (!meetLink) {
-    throw new Error('Google Calendar did not return a Meet entry point')
-  }
-
+  const meetLink = process.env.MEET_LINK ?? ''
   return { meetLink, startTime: `${startLocal}-03:00` }
 }
 
