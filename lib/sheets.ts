@@ -1,6 +1,31 @@
 import { google } from 'googleapis'
-import type { Diagnostico, Respostas } from '@/lib/diagnostico'
+import {
+  opcoesFuncionalidade,
+  opcoesMainPriority,
+  opcoesPreco,
+  perguntas,
+  type Diagnostico,
+  type Respostas,
+} from '@/lib/diagnostico'
 import type { OrigemTrafego } from '@/lib/trafego'
+
+function rotulo(opcoes: { valor: string; rotulo: string }[], valor: string): string {
+  return opcoes.find((o) => o.valor === valor)?.rotulo ?? valor
+}
+
+function rotulosMultiplos(id: string, valor: string): string {
+  const opcoes = perguntas.find((p) => p.id === id)?.opcoes ?? []
+  return valor
+    .split(',')
+    .filter(Boolean)
+    .map((v) => opcoes.find((o) => o.valor === v)?.rotulo ?? v)
+    .join(', ')
+}
+
+function rotuloUnico(id: string, valor: string): string {
+  const opcoes = perguntas.find((p) => p.id === id)?.opcoes ?? []
+  return opcoes.find((o) => o.valor === valor)?.rotulo ?? valor
+}
 
 type Pesquisa = {
   funcionalidade: string[]
@@ -50,17 +75,17 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
     respostas.meta ?? '',               // E metaFinanceira
     respostas.atendimentos ?? '',       // F atendimentosMensais
     respostas.valorSessao ?? '',        // G valorSessao
-    respostas.exclusividade ?? '',      // H exclusividade
-    respostas.captacao ?? '',           // I captacao
-    respostas.dificuldade ?? '',        // J dificuldade
-    respostas.instagram ?? '',          // K instagram
-    respostas.objetivo ?? '',           // L objetivo
+    rotuloUnico('exclusividade', respostas.exclusividade ?? ''),   // H exclusividade
+    rotulosMultiplos('captacao', respostas.captacao ?? ''),        // I captacao
+    rotulosMultiplos('dificuldade', respostas.dificuldade ?? ''),  // J dificuldade
+    rotuloUnico('instagram', respostas.instagram ?? ''),           // K instagram
+    rotuloUnico('objetivo', respostas.objetivo ?? ''),             // L objetivo
     diagnostico.nota,                   // M nota
     diagnostico.gargalo,                // N gargalo
     diagnostico.atual,                  // O faturamentoAtual
     diagnostico.atendimentosNecessarios, // P atendimentosNecessarios
-    pesquisa.funcionalidade.join(', '), // Q funcionalidadesDesejadas
-    pesquisa.preco,                     // R precoAceitavel
+    pesquisa.funcionalidade.map((v) => rotulo(opcoesFuncionalidade, v)).join(', '), // Q funcionalidadesDesejadas
+    rotulo(opcoesPreco, pesquisa.preco),                                           // R precoAceitavel
     pesquisa.mainChallenge,             // S mainChallenge
     origem.utm_source,                  // T utm_source
     origem.utm_medium,                  // U utm_medium
@@ -68,7 +93,7 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
     origem.referrer,                    // W referrer
     querParticipar,                     // X querParticipar
     contactPreference,                  // Y contactPreference
-    pesquisa.mainPriority,              // Z  mainPriority
+    rotulo(opcoesMainPriority, pesquisa.mainPriority), // Z mainPriority
     meetLink,                           // AA meetLink
   ]
 
