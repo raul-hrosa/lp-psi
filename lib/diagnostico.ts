@@ -79,6 +79,7 @@ export const perguntas: Pergunta[] = [
       { valor: 'financas', rotulo: 'Organizar as finanças' },
       { valor: 'marketing', rotulo: 'Fazer marketing / aparecer' },
       { valor: 'constancia', rotulo: 'Manter constância nos atendimentos' },
+      { valor: 'outro', rotulo: 'Outro' },
     ],
   },
   {

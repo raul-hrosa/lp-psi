@@ -72,6 +72,8 @@ export function QuizModal({
   const respostaAtual = respostas[perguntaAtual?.id] ?? ''
   const selecionados = respostaAtual.split(',').filter(Boolean)
   const progresso = ((indice + 1) / perguntas.length) * 100
+  const outroAtivo = perguntaAtual?.id === 'dificuldade' && selecionados.includes('outro')
+  const podeContinuar = !!respostaAtual && (!outroAtivo || !!(respostas.dificuldadeOutro ?? '').trim())
 
   useEffect(() => {
     if (!open || etapa !== 'questionario' || !perguntaAtual) return
@@ -269,6 +271,18 @@ export function QuizModal({
                         </button>
                       )
                     })}
+                    {outroAtivo && (
+                      <textarea
+                        autoFocus
+                        rows={3}
+                        value={respostas.dificuldadeOutro ?? ''}
+                        onChange={(e) =>
+                          setRespostas((r) => ({ ...r, dificuldadeOutro: e.target.value }))
+                        }
+                        placeholder="Descreva sua dificuldade..."
+                        className="mt-1 w-full resize-none rounded-xl border border-input bg-transparent px-4 py-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                      />
+                    )}
                   </div>
                 )}
               </div>
@@ -284,7 +298,7 @@ export function QuizModal({
                 <ArrowLeft className="size-4" />
                 Voltar
               </Button>
-              <Button onClick={avancar} disabled={!respostaAtual} size="lg">
+              <Button onClick={avancar} disabled={!podeContinuar} size="lg">
                 {indice === perguntas.length - 1
                   ? 'Ver diagnóstico'
                   : 'Continuar'}

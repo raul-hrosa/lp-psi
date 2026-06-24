@@ -77,7 +77,7 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
     respostas.valorSessao ?? '',        // G valorSessao
     rotuloUnico('exclusividade', respostas.exclusividade ?? ''),   // H exclusividade
     rotulosMultiplos('captacao', respostas.captacao ?? ''),        // I captacao
-    rotulosMultiplos('dificuldade', respostas.dificuldade ?? ''),  // J dificuldade
+    rotulosMultiplos('dificuldade', respostas.dificuldade ?? '').replace('Outro', `Outro: ${respostas.dificuldadeOutro ?? ''}`).trim(), // J dificuldade
     rotuloUnico('instagram', respostas.instagram ?? ''),           // K instagram
     rotuloUnico('objetivo', respostas.objetivo ?? ''),             // L objetivo
     diagnostico.nota,                   // M nota
