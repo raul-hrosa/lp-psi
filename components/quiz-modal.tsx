@@ -491,14 +491,27 @@ export function QuizModal({
                     Queremos entender melhor os desafios da sua carreira.
                   </p>
                 </div>
-                <Button
-                  size="lg"
-                  className="mt-8 w-full max-w-xs"
-                  onClick={() => setEtapa('final')}
-                >
-                  Continuar
-                  <ArrowRight className="size-4" />
-                </Button>
+                <div className="mt-8 flex w-full max-w-xs flex-col gap-3">
+                  <Button
+                    size="lg"
+                    onClick={() => {
+                      setQueryParticipar('Sim')
+                      setEtapa('final')
+                    }}
+                  >
+                    Sim, pode me chamar
+                    <ArrowRight className="size-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setQueryParticipar('Não')
+                      setEtapa('final')
+                    }}
+                  >
+                    Prefiro não
+                  </Button>
+                </div>
               </>
             )}
           </div>
