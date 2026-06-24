@@ -68,7 +68,7 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
   const { lead, respostas, diagnostico, pesquisa, querParticipar, contactPreference, meetLink, origem } = payload
 
   const row = [
-    new Date().toISOString(),           // A createdAt
+    new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false }), // A createdAt
     lead.nome,                          // B nome
     lead.email,                         // C email
     lead.whatsapp,                      // D whatsapp
@@ -100,7 +100,7 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
     range: 'A:AA',
-    valueInputOption: 'RAW',
+    valueInputOption: 'USER_ENTERED',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: [row] },
   })
