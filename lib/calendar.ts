@@ -23,11 +23,11 @@ function makeClient() {
 // Brazil abolished DST in 2019, so -03:00 is permanently correct for America/Sao_Paulo
 function addMinutes(localDateTime: string, minutes: number): string {
   // localDateTime is "YYYY-MM-DDTHH:MM:SS" (no tz suffix)
+  // Parse as UTC-3, add minutes via epoch arithmetic, convert back to local.
+  // setMinutes/getMinutes would operate in UTC, producing the wrong local time.
   const d = new Date(localDateTime + '-03:00')
-  d.setMinutes(d.getMinutes() + minutes)
-  const iso = d.toISOString().replace('Z', '-03:00')
-  // Return as local "YYYY-MM-DDTHH:MM:SS"
-  return iso.slice(0, 19)
+  const local = new Date(d.getTime() + minutes * 60_000 - 3 * 3_600_000)
+  return local.toISOString().slice(0, 19)
 }
 
 function allSlotsForDay(): string[] {
