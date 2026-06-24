@@ -16,6 +16,7 @@ export type LeadPayload = {
   pesquisa: Pesquisa
   querParticipar: string
   contactPreference: string
+  meetLink: string
   origem: OrigemTrafego
 }
 
@@ -39,7 +40,7 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
   })
 
   const sheets = google.sheets({ version: 'v4', auth })
-  const { lead, respostas, diagnostico, pesquisa, querParticipar, contactPreference, origem } = payload
+  const { lead, respostas, diagnostico, pesquisa, querParticipar, contactPreference, meetLink, origem } = payload
 
   const row = [
     new Date().toISOString(),           // A createdAt
@@ -67,12 +68,13 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
     origem.referrer,                    // W referrer
     querParticipar,                     // X querParticipar
     contactPreference,                  // Y contactPreference
-    pesquisa.mainPriority,              // Z mainPriority
+    pesquisa.mainPriority,              // Z  mainPriority
+    meetLink,                           // AA meetLink
   ]
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: 'A:Z',
+    range: 'A:AA',
     valueInputOption: 'RAW',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: [row] },
