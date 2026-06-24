@@ -7,11 +7,11 @@ import {
   ArrowRight,
   Check,
   Loader2,
+  MessageCircle,
   Sparkles,
   Target,
   TrendingUp,
   Users,
-  Video,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -36,9 +36,7 @@ import {
 import { maskMoeda, maskTelefone } from '@/lib/masks'
 import { capturarOrigemTrafego } from '@/lib/trafego'
 import { cn } from '@/lib/utils'
-import { SlotPicker } from '@/components/slot-picker'
-
-type Etapa = 'questionario' | 'processando' | 'diagnostico' | 'lead' | 'participacao' | 'agendar' | 'final'
+type Etapa = 'questionario' | 'processando' | 'diagnostico' | 'lead' | 'participacao' | 'final'
 type Pesquisa = { funcionalidade: string[]; preco: string; mainPriority: string; mainChallenge: string }
 
 const passosProcessamento = [
@@ -63,9 +61,6 @@ export function QuizModal({
   const [consentimento, setConsentimento] = useState(false)
   const [querParticipar, setQueryParticipar] = useState('')
   const [participacaoConfirmada, setParticipacaoConfirmada] = useState(false)
-  const [contactPreference, setContactPreference] = useState('')
-  const [meetLink, setMeetLink] = useState('')
-  const [meetStartTime, setMeetStartTime] = useState('')
   const [pesquisa, setPesquisa] = useState<Pesquisa>({
     funcionalidade: [],
     preco: '',
@@ -96,9 +91,6 @@ export function QuizModal({
     setConsentimento(false)
     setQueryParticipar('')
     setParticipacaoConfirmada(false)
-    setContactPreference('')
-    setMeetLink('')
-    setMeetStartTime('')
     setPesquisa({ funcionalidade: [], preco: '', mainPriority: '', mainChallenge: '' })
   }
 
@@ -492,66 +484,23 @@ export function QuizModal({
                 <h2 className="text-xl font-semibold text-foreground">
                   Obrigado pelo interesse!
                 </h2>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  Estamos conversando com psicólogos para entender melhor os desafios
-                  do início da carreira e validar possíveis soluções. Nossa equipe
-                  analisará suas respostas e entrará em contato em até 48 horas úteis.
-                </p>
-                <div className="mt-8 w-full max-w-xs text-left">
-                  <p className="text-sm font-medium text-foreground">
-                    Como você prefere que entremos em contato?
+                <div className="mt-4 flex max-w-sm items-start gap-3 rounded-2xl border border-border bg-secondary/60 px-4 py-4 text-left">
+                  <MessageCircle className="mt-0.5 size-5 shrink-0 text-primary" />
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Podemos entrar em contato via WhatsApp para marcarmos um bate-papo rápido?
+                    Queremos entender melhor os desafios da sua carreira.
                   </p>
-                  <div className="mt-3 flex flex-col gap-2">
-                    <OpcaoBotao
-                      selecionado={contactPreference === 'whatsapp'}
-                      rotulo="WhatsApp"
-                      onClick={() => setContactPreference('whatsapp')}
-                    />
-                    <OpcaoBotao
-                      selecionado={contactPreference === 'meet'}
-                      rotulo="Google Meet"
-                      onClick={() => setContactPreference('meet')}
-                    />
-                  </div>
-                  <Button
-                    size="lg"
-                    className="mt-6 w-full"
-                    disabled={!contactPreference}
-                    onClick={() =>
-                      setEtapa(contactPreference === 'meet' ? 'agendar' : 'final')
-                    }
-                  >
-                    Continuar
-                    <ArrowRight className="size-4" />
-                  </Button>
                 </div>
+                <Button
+                  size="lg"
+                  className="mt-8 w-full max-w-xs"
+                  onClick={() => setEtapa('final')}
+                >
+                  Continuar
+                  <ArrowRight className="size-4" />
+                </Button>
               </>
             )}
-          </div>
-        )}
-
-        {etapa === 'agendar' && (
-          <div className="flex max-h-[80vh] flex-col overflow-y-auto px-6 py-8">
-            <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-              <Video className="size-3.5" />
-              Google Meet
-            </span>
-            <h2 className="text-balance text-xl font-semibold text-foreground">
-              Escolha o melhor horário
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Reuniões de 15 minutos, segunda a sexta das 12h às 18h.
-            </p>
-            <div className="mt-6">
-              <SlotPicker
-                lead={lead}
-                onConfirmar={(link, time) => {
-                  setMeetLink(link)
-                  setMeetStartTime(time)
-                  setEtapa('final')
-                }}
-              />
-            </div>
           </div>
         )}
 
@@ -562,8 +511,6 @@ export function QuizModal({
             pesquisa={pesquisa}
             respostas={respostas}
             querParticipar={querParticipar}
-            contactPreference={contactPreference}
-            meetLink={meetLink}
             setPesquisa={setPesquisa}
             onFinalizar={() => fechar(false)}
           />
@@ -738,8 +685,6 @@ function PesquisaView({
   pesquisa,
   respostas,
   querParticipar,
-  contactPreference,
-  meetLink,
   setPesquisa,
   onFinalizar,
 }: {
@@ -748,8 +693,6 @@ function PesquisaView({
   pesquisa: Pesquisa
   respostas: Respostas
   querParticipar: string
-  contactPreference: string
-  meetLink: string
   setPesquisa: React.Dispatch<React.SetStateAction<Pesquisa>>
   onFinalizar: () => void
 }) {
@@ -780,8 +723,7 @@ function PesquisaView({
       lead,
       pesquisa,
       querParticipar,
-      contactPreference,
-      meetLink,
+      contactPreference: 'whatsapp',
       enviadoEm: new Date().toISOString(),
       origem: capturarOrigemTrafego(),
     }
@@ -818,27 +760,6 @@ function PesquisaView({
           Seu diagnóstico foi salvo com sucesso. Estamos conversando com psicólogos
           em início de carreira para construir a melhor solução possível.
         </p>
-
-        {meetLink && (
-          <div className="mt-8 w-full rounded-2xl border border-border bg-secondary/60 p-5 text-left">
-            <h3 className="text-base font-semibold text-foreground">
-              Sua reunião está agendada
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Você receberá um convite no seu email com os detalhes e o link do
-              Google Meet.
-            </p>
-            <a
-              href={meetLink}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              <Video className="size-4" />
-              Acessar Google Meet
-            </a>
-          </div>
-        )}
 
         <Button size="lg" variant="secondary" className="mt-6" onClick={onFinalizar}>
           Concluir
