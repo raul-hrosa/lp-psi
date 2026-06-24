@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visaopsi.com.br'),
   title: siteTitle,
   description: siteDescription,
+  other: {
+    'geo.region': 'BR',
+    'geo.placename': 'Brasil',
+  },
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
