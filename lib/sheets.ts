@@ -100,7 +100,7 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: 'A:AB',
+    range: 'A1',
     valueInputOption: 'USER_ENTERED',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: [row] },
