@@ -240,6 +240,22 @@ export function QuizModal({
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2">
+                    {perguntaAtual.multipla && (
+                      <div className="mb-1 flex items-center gap-2">
+                        <span className={cn(
+                          'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors',
+                          selecionados.length > 0
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-muted text-muted-foreground',
+                        )}>
+                          {selecionados.length === 0
+                            ? 'Nenhuma selecionada'
+                            : selecionados.length === 1
+                              ? '1 selecionada'
+                              : `${selecionados.length} selecionadas`}
+                        </span>
+                      </div>
+                    )}
                     {perguntaAtual.opcoes?.map((op) => {
                       const selecionado = selecionados.includes(op.valor)
                       return (
