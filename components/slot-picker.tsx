@@ -75,42 +75,45 @@ export function SlotPicker({ lead, onConfirmar }: SlotPickerProps) {
     if (!dataSelecionada || !slotSelecionado || agendando) return
     setAgendando(true)
     setErro('')
+    try {
+      const res = await fetch('/api/agendar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: lead.nome,
+          email: lead.email,
+          whatsapp: lead.whatsapp,
+          slot: { date: dataSelecionada, time: slotSelecionado },
+        }),
+      })
 
-    const res = await fetch('/api/agendar', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        nome: lead.nome,
-        email: lead.email,
-        whatsapp: lead.whatsapp,
-        slot: { date: dataSelecionada, time: slotSelecionado },
-      }),
-    })
+      if (res.status === 409) {
+        setErro('Este horário acabou de ser ocupado. Escolha outro.')
+        setSlotSelecionado('')
+        // Reload slots
+        setCarregandoSlots(true)
+        fetch(`/api/slots?date=${dataSelecionada}`)
+          .then((r) => r.json())
+          .then((data) => setSlots(data.slots ?? []))
+          .catch(() => setCarregandoSlots(false))
+          .finally(() => setCarregandoSlots(false))
+        return
+      }
 
-    if (res.status === 409) {
-      setErro('Este horário acabou de ser ocupado. Escolha outro.')
-      setSlotSelecionado('')
+      if (!res.ok) {
+        setErro('Não foi possível confirmar o agendamento. Tente novamente.')
+        return
+      }
+
+      const data = await res.json()
+      setMeetLink(data.meetLink)
+      setStartTime(data.startTime)
+      setConfirmado(true)
+    } catch {
+      setErro('Erro de conexão. Verifique sua internet e tente novamente.')
+    } finally {
       setAgendando(false)
-      // Reload slots
-      setCarregandoSlots(true)
-      fetch(`/api/slots?date=${dataSelecionada}`)
-        .then((r) => r.json())
-        .then((data) => setSlots(data.slots ?? []))
-        .finally(() => setCarregandoSlots(false))
-      return
     }
-
-    if (!res.ok) {
-      setErro('Não foi possível confirmar o agendamento. Tente novamente.')
-      setAgendando(false)
-      return
-    }
-
-    const data = await res.json()
-    setMeetLink(data.meetLink)
-    setStartTime(data.startTime)
-    setConfirmado(true)
-    setAgendando(false)
   }
 
   if (confirmado) {
@@ -181,7 +184,11 @@ export function SlotPicker({ lead, onConfirmar }: SlotPickerProps) {
               <Loader2 className="size-4 animate-spin" />
               Verificando disponibilidade...
             </div>
-          ) : (
+          ) : slots.length > 0 && slots.every((s) => !s.disponivel) ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Nenhum horário disponível neste dia. Escolha outra data.
+            </p>
+          ) : slots.length > 0 ? (
             <div className="mt-3 grid grid-cols-4 gap-2">
               {slots.map((slot) => (
                 <button
@@ -205,7 +212,7 @@ export function SlotPicker({ lead, onConfirmar }: SlotPickerProps) {
                 </button>
               ))}
             </div>
-          )}
+          ) : null}
         </div>
       )}
 

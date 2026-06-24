@@ -18,7 +18,6 @@ export async function POST(request: Request) {
   if (payload.contactPreference === 'whatsapp' && payload.lead) {
     criarLembreteWhatsApp({
       nome: payload.lead.nome,
-      email: payload.lead.email,
       whatsapp: payload.lead.whatsapp,
     }).catch((err) => console.error('[api/diagnostico] lembrete WhatsApp falhou:', err))
   }

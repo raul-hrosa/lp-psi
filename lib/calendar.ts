@@ -1,6 +1,9 @@
 import { google } from 'googleapis'
 
-const CALENDAR_ID = process.env.GOOGLE_CALENDAR_ID!
+if (!process.env.GOOGLE_CALENDAR_ID) {
+  throw new Error('GOOGLE_CALENDAR_ID environment variable is required')
+}
+const CALENDAR_ID = process.env.GOOGLE_CALENDAR_ID
 const TIMEZONE = 'America/Sao_Paulo'
 const SLOT_MINUTES = 15
 const DAY_START_HOUR = 12
@@ -105,16 +108,19 @@ export async function criarEventoMeet(params: {
       (ep) => ep.entryPointType === 'video',
     )?.uri ?? ''
 
+  if (!meetLink) {
+    throw new Error('Google Calendar did not return a Meet entry point')
+  }
+
   return { meetLink, startTime: `${startLocal}-03:00` }
 }
 
 export async function criarLembreteWhatsApp(params: {
   nome: string
-  email: string
   whatsapp: string
 }): Promise<void> {
   const calendar = makeClient()
-  const { nome, email, whatsapp } = params
+  const { nome, whatsapp } = params
 
   const today = new Date()
     .toLocaleDateString('en-CA', { timeZone: TIMEZONE }) // "YYYY-MM-DD"
@@ -125,7 +131,7 @@ export async function criarLembreteWhatsApp(params: {
     calendarId: CALENDAR_ID,
     requestBody: {
       summary: `WhatsApp — ${nome}`,
-      description: `WhatsApp: ${whatsapp}\nEmail: ${email}`,
+      description: `WhatsApp: ${whatsapp}`,
       start: { date: today },
       end: { date: tomorrow },
     },
