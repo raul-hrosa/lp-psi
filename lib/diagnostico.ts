@@ -44,6 +44,18 @@ export const perguntas: Pergunta[] = [
     placeholder: '120,00',
   },
   {
+    id: 'tempoProfissao',
+    titulo: 'Há quanto tempo você atua como psicólogo(a)?',
+    tipo: 'opcoes',
+    opcoes: [
+      { valor: 'menos-1', rotulo: 'Menos de 1 ano' },
+      { valor: '1-2', rotulo: 'De 1 a 2 anos' },
+      { valor: '2-5', rotulo: 'De 2 a 5 anos' },
+      { valor: '5-10', rotulo: 'De 5 a 10 anos' },
+      { valor: 'mais-10', rotulo: 'Mais de 10 anos' },
+    ],
+  },
+  {
     id: 'exclusividade',
     titulo: 'Você vive exclusivamente da psicologia?',
     tipo: 'opcoes',

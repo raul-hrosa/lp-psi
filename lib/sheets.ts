@@ -95,11 +95,12 @@ export async function appendLead(payload: LeadPayload): Promise<void> {
     contactPreference,                  // Y contactPreference
     rotulo(opcoesMainPriority, pesquisa.mainPriority), // Z mainPriority
     meetLink,                           // AA meetLink
+    rotuloUnico('tempoProfissao', respostas.tempoProfissao ?? ''), // AB tempoProfissao
   ]
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: 'A:AA',
+    range: 'A:AB',
     valueInputOption: 'USER_ENTERED',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: [row] },
