@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist_Mono, Inter } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 
 const inter = Inter({
@@ -8,20 +8,30 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
 })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
 
-const siteTitle =
-  'Visaopsi | Gestão de agenda, pacientes e cobranças para psicólogos autônomos'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visaopsi.com.br'
+const siteTitle = 'Visaopsi | Agenda, pacientes e cobranças para psicólogos'
 const siteDescription =
-  'Agenda, pacientes e cobrança por sessão em um só lugar. Programa de acesso antecipado para psicólogos parceiros: 30 dias grátis.'
+  'Sistema de gestão para psicólogos autônomos: agenda com atendimentos recorrentes, pacientes e cobrança por sessão. Programa de parceiros: 30 dias grátis.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visaopsi.com.br'),
-  title: siteTitle,
+  metadataBase: new URL(SITE_URL),
+  title: { default: siteTitle, template: '%s | Visaopsi' },
   description: siteDescription,
+  applicationName: 'Visaopsi',
+  category: 'business',
+  alternates: { canonical: '/', languages: { 'pt-BR': '/' } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   verification: {
     google: 'SN9qLvhe9WuBXWP0Q91-hQYrdLT5sBR35f1-inGAnEg',
   },
@@ -29,40 +39,26 @@ export const metadata: Metadata = {
     'geo.region': 'BR',
     'geo.placename': 'Brasil',
   },
-  icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.png',
-  },
+  // Ícones e imagens de compartilhamento vêm dos arquivos em app/
+  // (icon.svg, favicon.ico, apple-icon.png, opengraph-image.png, twitter-image.png).
   openGraph: {
     title: siteTitle,
     description: siteDescription,
+    url: '/',
     type: 'website',
     locale: 'pt_BR',
     siteName: 'Visaopsi',
-    images: [
-      {
-        url: '/psicologa-consultorio.png',
-        width: 1200,
-        height: 630,
-        alt: 'Visaopsi: gestão para o consultório do psicólogo autônomo',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/psicologa-consultorio.png'],
   },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#ffffff',
+  themeColor: '#145C43',
 }
 
 export default function RootLayout({
@@ -71,10 +67,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`light ${inter.variable} ${geistMono.variable} bg-background`}
-    >
+    <html lang="pt-BR" className={`light ${inter.variable} bg-background`}>
       <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

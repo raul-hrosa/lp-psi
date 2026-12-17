@@ -1,3 +1,11 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Termos de Uso',
+  description: 'Termos de uso do site do Visaopsi.',
+  alternates: { canonical: '/termos-de-uso' },
+}
+
 export default function TermosDeUsoPage() {
   return (
     <main className="min-h-screen bg-background px-6 py-12 text-foreground">

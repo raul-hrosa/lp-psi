@@ -4,8 +4,10 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    // Deixa a Vercel redimensionar e servir AVIF/WebP (LCP e peso da página).
+    formats: ['image/avif', 'image/webp'],
   },
+  poweredByHeader: false,
 }
 
 export default nextConfig

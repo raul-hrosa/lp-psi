@@ -1,3 +1,11 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Política de Privacidade',
+  description: 'Como o Visaopsi trata os dados pessoais coletados no site.',
+  alternates: { canonical: '/politica-de-privacidade' },
+}
+
 export default function PoliticaDePrivacidadePage() {
   return (
     <main className="min-h-screen bg-background px-6 py-12 text-foreground">

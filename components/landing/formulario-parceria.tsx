@@ -177,7 +177,7 @@ export function FormularioParceria() {
             <div className="md:col-span-2">
               <label htmlFor="parceria-dificuldade" className="text-sm font-semibold text-[#18352B]">
                 Principal dificuldade na gestão do consultório{' '}
-                <span className="font-normal text-[#6b8077]">(opcional)</span>
+                <span className="font-normal text-[#52665c]">(opcional)</span>
               </label>
               <textarea {...ligar('dificuldade')} rows={4} value={valores.dificuldade} onChange={aoDigitar('dificuldade')} className={campoClasse} />
               {erro('dificuldade')}
