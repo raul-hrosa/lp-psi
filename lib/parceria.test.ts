@@ -29,7 +29,7 @@ test('nome com 3 letras é aceito', () => {
 test('nome com 2 letras é recusado', () => {
   assert.equal(
     validarCandidatura({ ...valida, nome: 'An' }).nome,
-    'Informe seu nome completo.',
+    'Informe seu nome completo, sem números.',
   )
 })
 
@@ -62,7 +62,7 @@ test('mascararCrp formata, limita e ignora letras', () => {
   assert.equal(mascararCrp('0612345678'), '06/123456')
 })
 
-test('paraPayload envia telefone só com dígitos, origem e sem o campo-isca', () => {
+test('paraPayload envia telefone só com dígitos, origem e o campo-isca vazio', () => {
   const payload = paraPayload({ ...valida, dificuldade: 'Cobranças' })
   assert.deepEqual(payload, {
     name: 'Helena Souza',
@@ -73,8 +73,8 @@ test('paraPayload envia telefone só com dígitos, origem e sem o campo-isca', (
     format: 'online',
     challenge: 'Cobranças',
     source: 'landing',
+    website: '',
   })
-  assert.equal('website' in payload, false)
 })
 
 test('tempo de atuação e formato fora das opções são recusados', () => {
@@ -85,4 +85,13 @@ test('tempo de atuação e formato fora das opções são recusados', () => {
   })
   assert.ok(e.tempoAtuacao)
   assert.ok(e.formato)
+})
+
+test('nome com dígitos é recusado', () => {
+  assert.ok(validarCandidatura({ ...valida, nome: 'Ana 2 Souza' }).nome)
+})
+
+test('nome com mais de 120 caracteres é recusado e com 120 é aceito', () => {
+  assert.ok(validarCandidatura({ ...valida, nome: 'a'.repeat(121) }).nome)
+  assert.equal(validarCandidatura({ ...valida, nome: 'a'.repeat(120) }).nome, undefined)
 })

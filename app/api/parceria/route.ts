@@ -12,6 +12,7 @@ export async function POST(req: Request) {
   }
   const { status, body } = await enviarCandidatura(corpo, {
     endpoint: process.env.PARCERIA_API_URL,
+    apiKey: process.env.PARCERIA_API_KEY,
   })
   return Response.json(body, { status })
 }

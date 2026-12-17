@@ -32,7 +32,7 @@ function normalizar(entrada: unknown): Candidatura | null {
 
 export async function enviarCandidatura(
   entrada: unknown,
-  opcoes: { endpoint?: string; fetchImpl?: typeof fetch },
+  opcoes: { endpoint?: string; apiKey?: string; fetchImpl?: typeof fetch },
 ): Promise<Resultado> {
   const c = normalizar(entrada)
   if (!c || Object.keys(validarCandidatura(c)).length > 0) {
@@ -44,7 +44,7 @@ export async function enviarCandidatura(
   // Campo-isca preenchido: robô. Finge sucesso e descarta.
   if (c.website.trim() !== '') return { status: 200, body: { ok: true } }
 
-  if (!opcoes.endpoint) {
+  if (!opcoes.endpoint || !opcoes.apiKey) {
     return {
       status: 503,
       body: { ok: false, message: 'Inscrições ainda não estão abertas.' },
@@ -54,7 +54,10 @@ export async function enviarCandidatura(
   try {
     const resposta = await (opcoes.fetchImpl ?? fetch)(opcoes.endpoint, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        'x-partner-key': opcoes.apiKey,
+      },
       body: JSON.stringify(paraPayload(c)),
       signal: AbortSignal.timeout(10_000),
     })

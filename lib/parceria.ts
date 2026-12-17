@@ -22,7 +22,9 @@ const CRP = /^\d{2}\/\d{4,6}$/
 
 export function validarCandidatura(c: Candidatura): Erros {
   const erros: Erros = {}
-  if (c.nome.trim().length < 3) erros.nome = 'Informe seu nome completo.'
+  const nome = c.nome.trim()
+  if (nome.length < 3 || nome.length > 120 || /\d/.test(nome))
+    erros.nome = 'Informe seu nome completo, sem números.'
   if (!EMAIL.test(c.email.trim())) erros.email = 'Informe um e-mail válido.'
   const digitos = c.whatsapp.replace(/\D/g, '')
   if (digitos.length < 10 || digitos.length > 11)
@@ -41,8 +43,8 @@ export function mascararCrp(valor: string): string {
   return d.length <= 2 ? d : `${d.slice(0, 2)}/${d.slice(2)}`
 }
 
-// Único ponto que conhece o contrato do endpoint. Provisório até o Raul
-// informar o formato real (ver spec).
+// Único ponto que conhece o contrato do endpoint
+// (POST /api/v1/public/partner-applications). `website` é o campo-isca e vai vazio.
 export function paraPayload(c: Candidatura): Record<string, string> {
   return {
     name: c.nome.trim(),
@@ -53,5 +55,6 @@ export function paraPayload(c: Candidatura): Record<string, string> {
     format: c.formato,
     challenge: c.dificuldade.trim(),
     source: 'landing',
+    website: '',
   }
 }
