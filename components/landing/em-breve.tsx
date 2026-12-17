@@ -1,20 +1,24 @@
-import { ClipboardList, Info, MessageCircle, Wallet } from 'lucide-react'
+import Image from 'next/image'
+import { Info } from 'lucide-react'
 
 const ITENS = [
   {
-    Icone: Wallet,
+    imagem: '/landing/embreve-asaas.png',
+    largura: 535,
     titulo: 'Integração com Asaas',
     texto:
       'O controle de pagamentos passa a ser feito dentro da plataforma, conectado ao Asaas.',
   },
   {
-    Icone: ClipboardList,
+    imagem: '/landing/embreve-anotacoes.png',
+    largura: 527,
     titulo: 'Anotações do paciente',
     texto:
       'O paciente registra, a qualquer momento, o que quer levar para a próxima consulta.',
   },
   {
-    Icone: MessageCircle,
+    imagem: '/landing/embreve-whatsapp.png',
+    largura: 531,
     titulo: 'Automação com WhatsApp',
     texto:
       'Confirmações e lembretes de sessão enviados ao paciente automaticamente.',
@@ -33,23 +37,28 @@ export function EmBreve() {
           ordem de entrega será definida a partir do feedback recebido.
         </p>
         <div className="mt-10 flex flex-wrap gap-6">
-          {ITENS.map(({ Icone, titulo, texto }) => (
+          {ITENS.map(({ imagem, largura, titulo, texto }) => (
             <article
               key={titulo}
-              className="flex min-w-0 flex-1 basis-[280px] flex-col rounded-[20px] border border-[#CFE3D8] bg-white p-7"
+              className="flex min-w-0 flex-1 basis-[280px] flex-col overflow-hidden rounded-[20px] border border-[#CFE3D8] bg-white"
             >
-              <span className="flex size-12 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
-                <Icone className="size-6" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-xl font-semibold text-[#18352B]">
-                {titulo}
-              </h3>
-              <p className="mt-2 flex-1 text-base leading-relaxed text-[#4a5f56]">
-                {texto}
-              </p>
-              <span className="mt-5 self-start rounded-full bg-[#FFE8B3] px-3 py-1 text-sm font-semibold text-[#7a4b00]">
-                Em desenvolvimento
-              </span>
+              <Image
+                src={imagem}
+                alt=""
+                width={largura}
+                height={186}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                className="h-auto w-full"
+              />
+              <div className="flex flex-1 flex-col p-7">
+                <h3 className="sr-only">{titulo}</h3>
+                <p className="flex-1 text-base leading-relaxed text-[#4a5f56]">
+                  {texto}
+                </p>
+                <span className="mt-5 self-start rounded-full bg-[#FFE8B3] px-3 py-1 text-sm font-semibold text-[#7a4b00]">
+                  Em desenvolvimento
+                </span>
+              </div>
             </article>
           ))}
         </div>
