@@ -13,9 +13,10 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
-const siteTitle = 'Descubra quanto falta para você viver da psicologia | Visão Psi'
+const siteTitle =
+  'Visaopsi | Gestão de agenda, pacientes e cobranças para psicólogos autônomos'
 const siteDescription =
-  'Receba gratuitamente um diagnóstico do seu consultório e descubra os principais obstáculos para atingir sua meta financeira na psicologia.'
+  'Agenda, pacientes e cobrança por sessão em um só lugar. Programa de acesso antecipado para psicólogos parceiros: 30 dias grátis.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visaopsi.com.br'),
@@ -41,13 +42,13 @@ export const metadata: Metadata = {
     description: siteDescription,
     type: 'website',
     locale: 'pt_BR',
-    siteName: 'Visão Psi',
+    siteName: 'Visaopsi',
     images: [
       {
         url: '/psicologa-consultorio.png',
         width: 1200,
         height: 630,
-        alt: 'Diagnóstico gratuito do consultório para psicólogos em início de carreira',
+        alt: 'Visaopsi: gestão para o consultório do psicólogo autônomo',
       },
     ],
   },
