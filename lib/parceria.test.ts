@@ -76,3 +76,13 @@ test('paraPayload envia telefone só com dígitos, origem e sem o campo-isca', (
   })
   assert.equal('website' in payload, false)
 })
+
+test('tempo de atuação e formato fora das opções são recusados', () => {
+  const e = validarCandidatura({
+    ...valida,
+    tempoAtuacao: 'qualquer' as Candidatura['tempoAtuacao'],
+    formato: '<script>' as Candidatura['formato'],
+  })
+  assert.ok(e.tempoAtuacao)
+  assert.ok(e.formato)
+})

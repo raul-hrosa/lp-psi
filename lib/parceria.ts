@@ -15,6 +15,8 @@ export type Candidatura = {
 
 export type Erros = Partial<Record<keyof Candidatura, string>>
 
+const TEMPOS: TempoAtuacao[] = ['ate-2', '2-a-5', 'mais-de-5']
+const FORMATOS: Formato[] = ['online-e-presencial', 'online', 'presencial']
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const CRP = /^\d{2}\/\d{4,6}$/
 
@@ -26,6 +28,9 @@ export function validarCandidatura(c: Candidatura): Erros {
   if (digitos.length < 10 || digitos.length > 11)
     erros.whatsapp = 'Informe um WhatsApp com DDD.'
   if (!CRP.test(c.crp.trim())) erros.crp = 'Informe o CRP no formato 06/123456.'
+  if (!TEMPOS.includes(c.tempoAtuacao))
+    erros.tempoAtuacao = 'Escolha uma das opções.'
+  if (!FORMATOS.includes(c.formato)) erros.formato = 'Escolha uma das opções.'
   if (c.dificuldade.length > 1000)
     erros.dificuldade = 'Use até 1000 caracteres.'
   return erros
