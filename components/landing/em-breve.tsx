@@ -4,21 +4,21 @@ import { Info } from 'lucide-react'
 const ITENS = [
   {
     imagem: '/landing/embreve-asaas.png',
-    largura: 535,
+    largura: 721,
     titulo: 'Integração com Asaas',
     texto:
       'O controle de pagamentos passa a ser feito dentro da plataforma, conectado ao Asaas.',
   },
   {
     imagem: '/landing/embreve-anotacoes.png',
-    largura: 527,
+    largura: 718,
     titulo: 'Anotações do paciente',
     texto:
       'O paciente registra, a qualquer momento, o que quer levar para a próxima consulta.',
   },
   {
     imagem: '/landing/embreve-whatsapp.png',
-    largura: 531,
+    largura: 721,
     titulo: 'Automação com WhatsApp',
     texto:
       'Confirmações e lembretes de sessão enviados ao paciente automaticamente.',
@@ -46,7 +46,7 @@ export function EmBreve() {
                 src={imagem}
                 alt=""
                 width={largura}
-                height={186}
+                height={724}
                 sizes="(min-width: 1024px) 380px, 100vw"
                 className="h-auto w-full"
               />
